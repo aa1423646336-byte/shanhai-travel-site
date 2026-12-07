@@ -1,0 +1,479 @@
+/* ============================================================
+   Web 编程基础期末大作业 - 样式表（css/style.css）
+   站点名称：山海行迹志
+   作者：张世安   学号：2026325011362   班级：2050113（软件工程2班）
+   三色方案：主色深靛蓝(#1d4ed8) + 辅助浅天青(#f1f5f9) + 强调暖珀橙(#d97706)
+   ============================================================ */
+
+/* ===== 1. 全局基础样式 ===== */
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+body {
+  font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #222222;
+  background-color: #f1f5f9;
+}
+a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+a:hover {
+  color: #d97706;
+  text-decoration: underline;
+}
+img {
+  border: 0;
+  vertical-align: middle;
+}
+
+/* ===== 2. 页头与导航栏（含纯 CSS 二级下拉） ===== */
+.site-header {
+  background-color: #ffffff;
+  border-top: 4px solid #1d4ed8;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 18px 0 14px;
+}
+.header-inner {
+  width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.site-title {
+  float: left;
+  margin: 0;
+  font-size: 24px;
+  color: #1e3a8a;
+  letter-spacing: 1px;
+}
+.site-sub {
+  float: right;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.main-nav {
+  background-color: #1e3a8a;
+  margin-bottom: 22px;
+}
+.nav {
+  list-style: none;
+  width: 960px;
+  margin: 0 auto;
+  padding: 0;
+}
+.nav:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.nav > li {
+  float: left;
+  position: relative;
+}
+.nav > li > a {
+  display: block;
+  padding: 12px 24px;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.nav > li > a:hover,
+.nav > li.current > a {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border-bottom: 3px solid #d97706;
+  padding-bottom: 9px;
+}
+.sub-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 150px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+.nav > li:hover > .sub-nav {
+  display: block;
+}
+.sub-nav li a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #334155;
+  text-decoration: none;
+}
+.sub-nav li a:hover {
+  background-color: #eef4fb;
+  color: #1d4ed8;
+}
+
+/* ===== 3. 主体两列布局（float + 清浮动） ===== */
+.container {
+  width: 960px;
+  margin: 0 auto 30px;
+  overflow: hidden; /* BFC 清除浮动，包裹左侧 main 与右侧 aside */
+}
+.hero-banner {
+  margin-bottom: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+}
+.hero-banner img {
+  width: 960px;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+main {
+  float: left;
+  width: 670px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 24px 26px;
+}
+aside {
+  float: right;
+  width: 268px;
+}
+.side-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.side-card h3 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  font-size: 16px;
+  color: #1e3a8a;
+  border-bottom: 2px solid #eef4fb;
+}
+.side-list {
+  list-style: square;
+  padding-left: 18px;
+  margin: 0;
+}
+.side-list li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* ===== 4. 排版与内容卡片 ===== */
+h2.sec-title {
+  margin: 0 0 14px;
+  padding-left: 10px;
+  border-left: 4px solid #1d4ed8;
+  font-size: 19px;
+  color: #0f172a;
+}
+h3.sub-title {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: #1e3a8a;
+}
+.lead-text {
+  margin: 0 0 16px;
+  color: #334155;
+}
+.tag-accent {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 8px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.article-card {
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+.article-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.article-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* ===== 5. 面包屑与上下篇翻页 ===== */
+.breadcrumb {
+  background-color: #eef4fb;
+  border: 1px solid #dbeafe;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 18px;
+}
+.breadcrumb span {
+  color: #d97706;
+  font-weight: bold;
+}
+.page-turn {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+  overflow: hidden;
+  font-size: 14px;
+}
+.turn-prev {
+  float: left;
+}
+.turn-next {
+  float: right;
+}
+
+/* ===== 6. 数据表格样式 ===== */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 22px;
+  font-size: 14px;
+}
+.spec caption {
+  font-weight: bold;
+  color: #1e3a8a;
+  padding: 6px 0 10px;
+  text-align: left;
+}
+.spec th,
+.spec td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  text-align: left;
+}
+.spec thead th {
+  background-color: #eef4fb;
+  color: #1e3a8a;
+}
+.spec tbody th {
+  background-color: #f8fafc;
+  color: #334155;
+  width: 110px;
+}
+.spec tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+.spec tfoot td {
+  background-color: #f1f5f9;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ===== 7. 图片画廊与悬停交互 ===== */
+.album-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+}
+.album-list li {
+  float: left;
+  width: 196px;
+  margin: 0 12px 18px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+.album-list li:nth-child(3n) {
+  margin-right: 0;
+}
+.pic-box {
+  position: relative;
+  width: 196px;
+  height: 132px;
+  overflow: hidden;
+}
+.pic-box img {
+  width: 196px;
+  height: 132px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.album-list li:hover .pic-box img {
+  transform: scale(1.08);
+}
+.pic-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 12px;
+  padding: 4px 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.album-list li:hover .pic-mask {
+  opacity: 1;
+}
+.pic-title {
+  display: block;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  color: #1e293b;
+}
+
+/* ===== 8. 影音容器样式 ===== */
+.media-box {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.media-box video {
+  width: 600px;
+  max-width: 100%;
+  height: 338px;
+  border-radius: 4px;
+  background-color: #0f172a;
+}
+.media-box audio {
+  width: 100%;
+  margin-top: 8px;
+}
+.media-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.detail-img {
+  width: 100%;
+  max-width: 616px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 10px 0 14px;
+  border: 1px solid #cbd5e1;
+}
+
+/* ===== 9. 表单样式 ===== */
+fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  background-color: #f8fafc;
+}
+legend {
+  font-weight: bold;
+  color: #1e3a8a;
+  padding: 0 8px;
+}
+.order {
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.order label.field-lbl {
+  float: left;
+  width: 120px;
+  padding-top: 6px;
+  font-weight: bold;
+  color: #334155;
+}
+.order input[type="text"],
+.order input[type="email"],
+.order input[type="number"],
+.order input[type="date"],
+.order select,
+.order textarea {
+  width: 340px;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+.order input:focus,
+.order select:focus,
+.order textarea:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  background-color: #f8fbff;
+}
+.choice-group {
+  float: left;
+  padding-top: 6px;
+}
+.choice-group label {
+  margin-right: 16px;
+  cursor: pointer;
+}
+.form-actions {
+  padding-left: 120px;
+}
+.btn-submit {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 12px;
+}
+.btn-submit:hover {
+  background-color: #d97706;
+}
+.btn-reset {
+  background-color: #e2e8f0;
+  color: #334155;
+  border: none;
+  padding: 9px 20px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-reset:hover {
+  background-color: #cbd5e1;
+}
+
+/* ===== 10. 页脚（清浮动并居中贴底） ===== */
+.site-footer {
+  clear: both;
+  background-color: #1e293b;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 13px;
+  border-top: 3px solid #d97706;
+}
+.site-footer p {
+  margin: 4px 0;
+}

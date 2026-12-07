@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>首页 - 山海行迹志</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">山海行迹志 · 校园风景笔记</h1>
+    <p class="site-sub">Web编程基础期末作品 | 张世安（2026325011362 · 2050113班）</p>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <ul class="nav">
+      <li class="current"><a href="index.html">站点首页</a></li>
+      <li><a href="routes.html">出行路线</a>
+          <ul class="sub-nav">
+            <li><a href="routes.html#jiangnan">江南人文线</a></li>
+            <li><a href="routes.html#xibei">西北风光线</a></li>
+          </ul></li>
+      <li><a href="gallery.html">风物影音</a>
+          <ul class="sub-nav">
+            <li><a href="gallery.html#photos">实景摄影集</a></li>
+            <li><a href="gallery.html#av">风景短片与配乐</a></li>
+            <li><a href="detail.html#xihu">西湖图文笔记</a></li>
+            <li><a href="detail.html#erhai">洱海环湖笔记</a></li>
+          </ul></li>
+      <li><a href="signup.html">结伴报名</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="hero-banner">
+    <img src="images/banner.jpg" alt="山海行迹志横向风景横幅" width="960" height="260">
+  </div>
+  <main>
+    <section>
+      <h2 class="sec-title">站点简介与定位</h2>
+      <p class="lead-text">欢迎来到<strong>《山海行迹志》</strong>！本网站主要面向同专业喜爱短途旅行、摄影记录和户外徒步的大学生朋友，集中分享我从大一以来整理的华东人文线路、西北自然风光摄影实景、旅行短视频与同行报名计划，希望能给大家提供可参考的出行思路。</p>
+    </section>
+
+    <section>
+      <h2 class="sec-title">本季精选游记速览</h2>
+      <article class="article-card">
+        <h3><span class="tag-accent">华东人文</span><a href="detail.html#xihu">杭州西湖：从断桥残雪走到苏堤春晓</a></h3>
+        <p>避开节假日早高峰的小众步行环线，沿北山街一路拍到曲院风荷，顺便整理了地铁接驳站点与沿途补给点。</p>
+      </article>
+      <article class="article-card">
+        <h3><span class="tag-accent">西南骑行</span><a href="detail.html#erhai">大理洱海：环海西路 40 公里慢行纪实</a></h3>
+        <p>早春沿生态廊道吹风骑行的一天记录，从龙龛码头出发到喜洲古镇看麦浪，附个人携带的轻量化摄影器材清单。</p>
+      </article>
+    </section>
+
+    <section>
+      <h2 class="sec-title">热门足迹缩略预览</h2>
+      <ul class="album-list">
+        <li>
+          <a href="detail.html#xihu">
+            <div class="pic-box">
+              <img src="images/xihu.jpg" alt="杭州西湖晨光景观" width="196" height="132">
+              <div class="pic-mask">点击查看西湖详细手记</div>
+            </div>
+            <span class="pic-title">杭州 · 西湖</span>
+          </a>
+        </li>
+        <li>
+          <a href="gallery.html">
+            <div class="pic-box">
+              <img src="images/changcheng.jpg" alt="八达岭长城远景" width="196" height="132">
+              <div class="pic-mask">进入图集看更多高清照</div>
+            </div>
+            <span class="pic-title">北京 · 长城</span>
+          </a>
+        </li>
+        <li>
+          <a href="detail.html#erhai">
+            <div class="pic-box">
+              <img src="images/erhai.jpg" alt="云南大理洱海风光" width="196" height="132">
+              <div class="pic-mask">点击查看洱海骑行日记</div>
+            </div>
+            <span class="pic-title">云南 · 洱海</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="sec-title">站内核心栏目一览表</h2>
+      <table class="spec">
+        <caption>山海行迹志 · 栏目结构导航表</caption>
+        <thead>
+          <tr>
+            <th scope="col">一级栏目</th>
+            <th scope="col">主要内容说明</th>
+            <th scope="col">对应文件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">站点首页</th><td>定位介绍、精选图文卡片、站点总览</td><td>index.html</td></tr>
+          <tr><th scope="row">出行路线</th><td>江南与西北两条路线明细与行程合表</td><td>routes.html</td></tr>
+          <tr><th scope="row">风物影音</th><td>8 张实景图集、风景混剪短片与纯音乐试听</td><td>gallery.html</td></tr>
+          <tr><th scope="row">结伴报名</th><td>寒假/春假结伴出行信息在线登记</td><td>signup.html</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">共 4 个一级栏目 + 1 个游记详情页（detail.html），全站 5 个页面均通过导航直达</td></tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <aside>
+    <div class="side-card">
+      <h3>站长档案</h3>
+      <p><strong>姓名：</strong>张世安</p>
+      <p><strong>学号：</strong>2026325011362</p>
+      <p><strong>班级：</strong>软件工程 2 班（2050113）</p>
+      <p><strong>建站主题：</strong>大学出行路线记录与风物摄影分享</p>
+    </div>
+
+    <div class="side-card">
+      <h3>站内快捷入口</h3>
+      <ul class="side-list">
+        <li><a href="detail.html#xihu">西湖初雪漫步手记</a></li>
+        <li><a href="detail.html#erhai">大理洱海骑行日记</a></li>
+        <li><a href="routes.html#jiangnan">华东 4 天课程假期路线</a></li>
+        <li><a href="gallery.html#av">观看风景短视频与配乐</a></li>
+      </ul>
+    </div>
+
+    <div class="side-card">
+      <h3>友情链接</h3>
+      <ul class="side-list">
+        <li><a href="https://www.huel.edu.cn" target="_blank">河南财经政法大学</a></li>
+        <li><a href="https://lib.huel.edu.cn" target="_blank">学校图书馆</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 山海行迹志 | 河南财经政法大学 计算机与信息工程学院 软件工程2班 · 张世安</p>
+  <p>山海行迹志 · 大学时光里的每一次出发与记录 | 邮编：450046</p>
+</footer>
+
+</body>
+</html>

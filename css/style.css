@@ -1,32 +1,26 @@
-/* ============================================================
-   Web 编程基础期末大作业 - 样式表（css/style.css）
-   站点名称：山海行迹志
-   作者：张世安   学号：2026325011362   班级：2050113（软件工程2班）
-   三色方案：主色深靛蓝(#1d4ed8) + 辅助浅天青(#f1f5f9) + 强调暖珀橙(#d97706)
-   ============================================================ */
+@charset "utf-8";
+/* 主色 #1e40af ｜ 辅助色 #eef2f7 ｜ 强调色 #dc2626 */
+/* Web编程基础期末大作业 · 山海行迹志 · 2026325011362 张世安（2050113班） */
 
-/* ===== 1. 全局基础样式 ===== */
+/* 1. 全局清零与基础排版 */
 * {
-  box-sizing: border-box;
-}
-html, body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  box-sizing: border-box;
 }
 body {
   font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.7;
-  color: #222222;
-  background-color: #f1f5f9;
+  color: #333333;
+  background-color: #f5f6f7;
 }
 a {
-  color: #1d4ed8;
+  color: #1e40af;
   text-decoration: none;
 }
 a:hover {
-  color: #d97706;
+  color: #dc2626;
   text-decoration: underline;
 }
 img {
@@ -34,34 +28,33 @@ img {
   vertical-align: middle;
 }
 
-/* ===== 2. 页头与导航栏（含纯 CSS 二级下拉） ===== */
-.site-header {
+/* 2. 页头与横向二级导航 */
+header {
   background-color: #ffffff;
-  border-top: 4px solid #1d4ed8;
-  border-bottom: 1px solid #cbd5e1;
-  padding: 18px 0 14px;
+  border-top: 4px solid #1e40af;
+  border-bottom: 1px solid #dddddd;
+  padding: 16px 0 14px;
 }
-.header-inner {
+.top-wrap {
   width: 960px;
   margin: 0 auto;
   overflow: hidden;
 }
-.site-title {
+header h1 {
   float: left;
-  margin: 0;
   font-size: 24px;
-  color: #1e3a8a;
+  color: #1e40af;
   letter-spacing: 1px;
 }
-.site-sub {
+.sub-info {
   float: right;
-  margin: 8px 0 0;
+  margin-top: 8px;
   font-size: 13px;
-  color: #64748b;
+  color: #666666;
 }
-.main-nav {
-  background-color: #1e3a8a;
-  margin-bottom: 22px;
+nav {
+  background-color: #1e40af;
+  margin-bottom: 20px;
 }
 .nav {
   list-style: none;
@@ -69,75 +62,85 @@ img {
   margin: 0 auto;
   padding: 0;
 }
-.nav:after {
+/* 用 ::after 清浮动，避免 overflow:hidden 把绝对定位的二级菜单裁掉 */
+.nav::after {
   content: "";
   display: block;
   clear: both;
 }
 .nav > li {
   float: left;
-  position: relative;
+  position: relative; /* 父相子绝：给二级菜单当定位基准 */
 }
 .nav > li > a {
   display: block;
-  padding: 12px 24px;
-  color: #f8fafc;
+  height: 42px;
+  line-height: 42px;
+  padding: 0 24px;
+  color: #ffffff;
   font-size: 15px;
   font-weight: bold;
   text-decoration: none;
 }
 .nav > li > a:hover,
 .nav > li.current > a {
-  background-color: #1d4ed8;
+  background-color: #16348f;
   color: #ffffff;
-  border-bottom: 3px solid #d97706;
-  padding-bottom: 9px;
+  border-bottom: 3px solid #dc2626;
+  text-decoration: none;
 }
-.sub-nav {
+/* 二级下拉菜单默认隐藏，悬停父 li 时显示 */
+.nav ul {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
-  width: 150px;
+  width: 158px;
   list-style: none;
   margin: 0;
   padding: 4px 0;
   background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-  z-index: 100;
+  border: 1px solid #cccccc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 10;
 }
-.nav > li:hover > .sub-nav {
+.nav > li:hover > ul {
   display: block;
 }
-.sub-nav li a {
+.nav ul li {
+  float: none; /* 取消继承一级横排，改回竖排 */
+}
+.nav ul li a {
   display: block;
-  padding: 8px 16px;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 16px;
   font-size: 14px;
-  color: #334155;
+  color: #333333;
   text-decoration: none;
 }
-.sub-nav li a:hover {
-  background-color: #eef4fb;
-  color: #1d4ed8;
+.nav ul li a:hover {
+  background-color: #eef2f7;
+  color: #1e40af;
+  text-decoration: none;
 }
 
-/* ===== 3. 主体两列布局（float + 清浮动） ===== */
+/* 3. 版心容器与两列浮动布局（670 + 270 = 940 <= 960） */
 .container {
   width: 960px;
-  margin: 0 auto 30px;
-  overflow: hidden; /* BFC 清除浮动，包裹左侧 main 与右侧 aside */
+  margin: 0 auto 28px;
+  overflow: hidden; /* 清浮动，防止父容器高度塌陷 */
 }
-.hero-banner {
-  margin-bottom: 20px;
-  border-radius: 6px;
+#banner {
+  margin-bottom: 18px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #cbd5e1;
   background-color: #ffffff;
 }
-.hero-banner img {
-  width: 960px;
-  height: 260px;
+#banner img {
+  width: 100%;
+  height: 250px;
   object-fit: cover;
   display: block;
 }
@@ -145,277 +148,321 @@ main {
   float: left;
   width: 670px;
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 24px 26px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  padding: 22px 24px;
 }
 aside {
   float: right;
-  width: 268px;
+  width: 270px;
 }
-.side-card {
+.box {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
 }
-.side-card h3 {
-  margin: 0 0 12px;
+.box h2 {
+  margin-bottom: 10px;
   padding-bottom: 8px;
   font-size: 16px;
-  color: #1e3a8a;
-  border-bottom: 2px solid #eef4fb;
+  color: #1e40af;
+  border-bottom: 2px solid #eef2f7;
+}
+.box p {
+  font-size: 14px;
+  margin-bottom: 4px;
 }
 .side-list {
   list-style: square;
   padding-left: 18px;
-  margin: 0;
 }
 .side-list li {
   margin-bottom: 6px;
   font-size: 14px;
 }
 
-/* ===== 4. 排版与内容卡片 ===== */
-h2.sec-title {
-  margin: 0 0 14px;
+/* 4. 内容板块与游记卡片 */
+section {
+  margin-bottom: 20px;
+}
+h2.page-title {
+  margin-bottom: 12px;
   padding-left: 10px;
-  border-left: 4px solid #1d4ed8;
-  font-size: 19px;
-  color: #0f172a;
+  border-left: 4px solid #1e40af;
+  font-size: 18px;
+  color: #222222;
 }
 h3.sub-title {
-  margin: 18px 0 8px;
+  margin: 16px 0 8px;
   font-size: 16px;
-  color: #1e3a8a;
+  color: #1e40af;
 }
-.lead-text {
-  margin: 0 0 16px;
-  color: #334155;
+.intro-p {
+  margin-bottom: 12px;
+  color: #333333;
 }
-.tag-accent {
+.tag {
   display: inline-block;
-  background-color: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fcd34d;
-  font-size: 12px;
+  color: #dc2626;
+  font-size: 13px;
   font-weight: bold;
-  padding: 1px 8px;
-  border-radius: 3px;
   margin-right: 6px;
 }
-.article-card {
-  border: 1px solid #e2e8f0;
-  background-color: #f8fafc;
-  border-radius: 6px;
-  padding: 14px 18px;
-  margin-bottom: 14px;
+.note-card {
+  border: 1px solid #dddddd;
+  background-color: #eef2f7;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
 }
-.article-card h3 {
-  margin: 0 0 6px;
+.note-card h3 {
+  margin-bottom: 6px;
   font-size: 16px;
 }
-.article-card p {
-  margin: 0;
+.note-card p {
   font-size: 14px;
-  color: #475569;
+  color: #555555;
 }
 
-/* ===== 5. 面包屑与上下篇翻页 ===== */
-.breadcrumb {
-  background-color: #eef4fb;
-  border: 1px solid #dbeafe;
-  padding: 8px 14px;
+/* 5. 面包屑与上下页切换 */
+.crumb {
+  background-color: #eef2f7;
+  border: 1px solid #cccccc;
+  padding: 7px 12px;
   border-radius: 4px;
   font-size: 13px;
-  color: #475569;
-  margin-bottom: 18px;
+  color: #666666;
+  margin-bottom: 16px;
 }
-.breadcrumb span {
-  color: #d97706;
+.crumb span {
+  color: #dc2626;
   font-weight: bold;
 }
-.page-turn {
-  margin-top: 24px;
-  padding-top: 14px;
-  border-top: 1px dashed #cbd5e1;
+.pager {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed #cccccc;
   overflow: hidden;
   font-size: 14px;
 }
-.turn-prev {
+.pager .prev {
   float: left;
 }
-.turn-next {
+.pager .next {
   float: right;
 }
 
-/* ===== 6. 数据表格样式 ===== */
+/* 6. 表格样式（collapse + 斑马纹 + 悬停行） */
 .spec {
   width: 100%;
   border-collapse: collapse;
-  margin: 12px 0 22px;
+  margin: 10px 0 18px;
   font-size: 14px;
 }
 .spec caption {
   font-weight: bold;
-  color: #1e3a8a;
-  padding: 6px 0 10px;
+  color: #1e40af;
+  padding: 6px 0 8px;
   text-align: left;
 }
 .spec th,
 .spec td {
-  border: 1px solid #cbd5e1;
-  padding: 9px 12px;
+  border: 1px solid #bbbbbb;
+  padding: 8px 10px;
   text-align: left;
 }
 .spec thead th {
-  background-color: #eef4fb;
-  color: #1e3a8a;
+  background-color: #eef2f7;
+  color: #1e40af;
 }
 .spec tbody th {
-  background-color: #f8fafc;
-  color: #334155;
-  width: 110px;
+  background-color: #fafbfc;
+  color: #333333;
+  width: 108px;
 }
 .spec tbody tr:nth-child(even) {
-  background-color: #f8fafc;
+  background-color: #fafbfc;
+}
+.spec tbody tr:hover {
+  background-color: #eef2f7;
 }
 .spec tfoot td {
-  background-color: #f1f5f9;
-  color: #64748b;
+  background-color: #f5f6f7;
+  color: #666666;
   font-size: 13px;
 }
 
-/* ===== 7. 图片画廊与悬停交互 ===== */
-.album-list {
+/* 7. 图片画廊（3*196 + 2*16 = 620，刚好填满 main 内宽） */
+.gallery {
   list-style: none;
   padding: 0;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   overflow: hidden;
 }
-.album-list li {
+.gallery li {
   float: left;
   width: 196px;
-  margin: 0 12px 18px 0;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  margin: 0 16px 16px 0;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
   overflow: hidden;
   background-color: #ffffff;
 }
-.album-list li:nth-child(3n) {
+.gallery li:nth-child(3n) {
   margin-right: 0;
 }
-.pic-box {
+.pic-wrap {
   position: relative;
-  width: 196px;
+  width: 100%;
   height: 132px;
   overflow: hidden;
 }
-.pic-box img {
-  width: 196px;
-  height: 132px;
+.gallery img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s;
 }
-.album-list li:hover .pic-box img {
+.gallery li:hover img {
   transform: scale(1.08);
 }
-.pic-mask {
+.gallery .cap {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.72);
+  background-color: rgba(0, 0, 0, 0.58);
   color: #ffffff;
   font-size: 12px;
   padding: 4px 8px;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s;
 }
-.album-list li:hover .pic-mask {
+.gallery li:hover .cap {
   opacity: 1;
 }
-.pic-title {
+.pic-name {
   display: block;
-  padding: 8px 10px;
+  padding: 7px 8px;
   font-size: 14px;
   font-weight: bold;
   text-align: center;
-  color: #1e293b;
+  color: #333333;
 }
 
-/* ===== 8. 影音容器样式 ===== */
+/* 8. 音视频与游记正文排版 */
 .media-box {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 16px;
-  margin-bottom: 20px;
+  background-color: #eef2f7;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 18px;
   text-align: center;
 }
 .media-box video {
-  width: 600px;
-  max-width: 100%;
-  height: 338px;
-  border-radius: 4px;
-  background-color: #0f172a;
+  width: 100%;
+  max-width: 590px;
+  height: 332px;
+  display: block;
+  margin: 0 auto;
+  background-color: #222222;
 }
 .media-box audio {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .media-note {
-  margin: 10px 0 0;
+  margin-top: 8px;
   font-size: 13px;
-  color: #64748b;
+  color: #666666;
+}
+article.travel-post {
+  margin-bottom: 24px;
+}
+article.travel-post p {
+  line-height: 1.8;
+  text-indent: 2em;
+  margin-bottom: 10px;
+  color: #333333;
+}
+article.travel-post p.post-meta {
+  text-indent: 0;
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 10px;
+}
+figure {
+  margin: 12px 0 14px;
+  text-align: center;
 }
 .detail-img {
+  display: block;
   width: 100%;
-  max-width: 616px;
-  height: 300px;
+  height: 290px;
   object-fit: cover;
-  border-radius: 6px;
-  margin: 10px 0 14px;
-  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+}
+figcaption {
+  font-size: 13px;
+  color: #666666;
+  margin-top: 6px;
 }
 
-/* ===== 9. 表单样式 ===== */
+/* 9. 表单样式（对齐实验六：标签定宽右对齐 + :focus 高亮） */
 fieldset {
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 14px 18px;
-  margin-bottom: 18px;
-  background-color: #f8fafc;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background-color: #fafbfc;
 }
 legend {
   font-weight: bold;
-  color: #1e3a8a;
+  color: #1e40af;
   padding: 0 8px;
 }
 .order {
-  margin-bottom: 14px;
+  margin: 10px 0;
   overflow: hidden;
 }
-.order label.field-lbl {
+.order > label,
+.order-label {
   float: left;
-  width: 120px;
-  padding-top: 6px;
+  width: 100px;
+  text-align: right;
+  line-height: 32px;
   font-weight: bold;
-  color: #334155;
+  font-size: 14px;
+  color: #333333;
 }
 .order input[type="text"],
 .order input[type="email"],
 .order input[type="number"],
 .order input[type="date"],
-.order select,
-.order textarea {
-  width: 340px;
-  padding: 7px 10px;
+.order select {
+  float: left;
+  width: 320px;
+  height: 32px;
+  margin-left: 10px;
+  padding: 4px 8px;
   font-size: 14px;
   font-family: inherit;
-  border: 1px solid #94a3b8;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+.order textarea {
+  float: left;
+  width: 420px;
+  margin-left: 10px;
+  padding: 6px 8px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #bbbbbb;
   border-radius: 4px;
   background-color: #ffffff;
 }
@@ -423,57 +470,63 @@ legend {
 .order select:focus,
 .order textarea:focus {
   outline: none;
-  border-color: #1d4ed8;
-  background-color: #f8fbff;
+  border-color: #1e40af;
+  background-color: #eef2f7;
 }
-.choice-group {
+.choices {
   float: left;
-  padding-top: 6px;
+  margin-left: 10px;
+  line-height: 32px;
 }
-.choice-group label {
+.choices label {
   margin-right: 16px;
+  font-size: 14px;
   cursor: pointer;
 }
 .form-actions {
-  padding-left: 120px;
+  margin: 14px 0 4px 110px; /* 100px 标签 + 10px 间距，左缘与输入框对齐 */
 }
 .btn-submit {
-  background-color: #1d4ed8;
+  background-color: #1e40af;
   color: #ffffff;
   border: none;
-  padding: 9px 22px;
+  padding: 8px 22px;
   font-size: 14px;
   font-weight: bold;
   border-radius: 4px;
   cursor: pointer;
-  margin-right: 12px;
+  margin-right: 10px;
 }
 .btn-submit:hover {
-  background-color: #d97706;
+  background-color: #dc2626;
 }
 .btn-reset {
-  background-color: #e2e8f0;
-  color: #334155;
-  border: none;
-  padding: 9px 20px;
+  background-color: #eef2f7;
+  color: #333333;
+  border: 1px solid #bbbbbb;
+  padding: 8px 18px;
   font-size: 14px;
   border-radius: 4px;
   cursor: pointer;
 }
 .btn-reset:hover {
-  background-color: #cbd5e1;
+  background-color: #dddddd;
 }
 
-/* ===== 10. 页脚（清浮动并居中贴底） ===== */
-.site-footer {
+/* 10. 页脚（clear:both 保底贴底，含返回顶部链接） */
+footer {
   clear: both;
-  background-color: #1e293b;
-  color: #cbd5e1;
+  background-color: #333333;
+  color: #dddddd;
   text-align: center;
-  padding: 20px 0;
+  padding: 18px 0;
   font-size: 13px;
-  border-top: 3px solid #d97706;
+  border-top: 3px solid #dc2626;
 }
-.site-footer p {
+footer p {
   margin: 4px 0;
+}
+footer a {
+  color: #ffffff;
+  margin: 0 6px;
 }

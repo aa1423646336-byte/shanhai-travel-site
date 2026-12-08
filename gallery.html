@@ -7,172 +7,178 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <h1 class="site-title">山海行迹志 · 校园风景笔记</h1>
-    <p class="site-sub">Web编程基础期末作品 | 张世安（2026325011362 · 2050113班）</p>
+<header id="top">
+  <div class="top-wrap">
+    <h1>山海行迹志 · 个人出游记录站</h1>
+    <p class="sub-info">Web编程基础期末作品 | 2026325011362 张世安（软件工程2班）</p>
   </div>
 </header>
 
-<nav class="main-nav">
+<nav>
   <ul class="nav">
       <li><a href="index.html">站点首页</a></li>
-      <li><a href="routes.html">出行路线</a>
-          <ul class="sub-nav">
-            <li><a href="routes.html#jiangnan">江南人文线</a></li>
-            <li><a href="routes.html#xibei">西北风光线</a></li>
-          </ul></li>
-      <li class="current"><a href="gallery.html">风物影音</a>
-          <ul class="sub-nav">
-            <li><a href="gallery.html#photos">实景摄影集</a></li>
-            <li><a href="gallery.html#av">风景短片与配乐</a></li>
-            <li><a href="detail.html#xihu">西湖图文笔记</a></li>
-            <li><a href="detail.html#erhai">洱海环湖笔记</a></li>
-          </ul></li>
+      <li><a href="routes.html">出行路线 ▾</a>
+        <ul>
+          <li><a href="routes.html#jiangnan">江南人文线</a></li>
+          <li><a href="routes.html#xibei">西北风光线</a></li>
+        </ul></li>
+      <li class="current"><a href="gallery.html">风物影音 ▾</a>
+        <ul>
+          <li><a href="gallery.html#photos">实景摄影集</a></li>
+          <li><a href="gallery.html#av">风景短片与配乐</a></li>
+          <li><a href="detail.html#xihu">西湖漫步笔记</a></li>
+          <li><a href="detail.html#erhai">洱海环湖笔记</a></li>
+        </ul></li>
       <li><a href="signup.html">结伴报名</a></li>
   </ul>
 </nav>
 
 <div class="container">
-  <main id="top">
-    <div class="breadcrumb">当前位置：<a href="index.html">首页</a> &gt; <span>风物影音（图集与短片）</span></div>
+  <main>
+    <div class="crumb"><a href="index.html">首页</a> &gt; <span>风物影音（图集与音视频）</span></div>
 
     <section id="photos">
-      <h2 class="sec-title">一、实景摄影作品展（共 8 组）</h2>
-      <p class="lead-text">收录假期和平时拍下的 8 处代表风光实景，鼠标移到照片上可预览地点提示，点击任意卡片即可进入对应游记详页。</p>
-      <ul class="album-list">
+      <h2 class="page-title">一、风景摄影照片墙（共 8 张）</h2>
+      <p class="intro-p">这里整理了之前出门拍的 8 张风景图，单张都压小过方便加载；鼠标放上去会轻轻放大并浮出说明，点一下就能跳到对应的游记详情。</p>
+      <ul class="gallery">
         <li>
           <a href="detail.html#xihu">
-            <div class="pic-box">
-              <img src="images/xihu.jpg" alt="杭州西湖 · 断桥春色" width="196" height="132">
-              <div class="pic-mask">查看图文详情</div>
+            <div class="pic-wrap">
+              <img src="images/xihu.jpg" alt="杭州西湖 · 断桥晨景">
+              <span class="cap">点击看西湖笔记</span>
             </div>
-            <span class="pic-title">杭州西湖 · 断桥春色</span>
-          </a>
-        </li>
-        <li>
-          <a href="detail.html#xihu">
-            <div class="pic-box">
-              <img src="images/changcheng.jpg" alt="北京长城 · 群山蜿蜒" width="196" height="132">
-              <div class="pic-mask">华北雄关摄影</div>
-            </div>
-            <span class="pic-title">北京长城 · 群山蜿蜒</span>
+            <span class="pic-name">杭州西湖 · 断桥晨景</span>
           </a>
         </li>
         <li>
           <a href="detail.html#xihu">
-            <div class="pic-box">
-              <img src="images/huangshan.jpg" alt="安徽黄山 · 云海奇松" width="196" height="132">
-              <div class="pic-mask">华东名山实拍</div>
+            <div class="pic-wrap">
+              <img src="images/changcheng.jpg" alt="北京长城 · 远山轮廓">
+              <span class="cap">华北秋日外景照</span>
             </div>
-            <span class="pic-title">安徽黄山 · 云海奇松</span>
-          </a>
-        </li>
-        <li>
-          <a href="detail.html#erhai">
-            <div class="pic-box">
-              <img src="images/erhai.jpg" alt="云南洱海 · 苍山碧波" width="196" height="132">
-              <div class="pic-mask">点击看骑行游记</div>
-            </div>
-            <span class="pic-title">云南洱海 · 苍山碧波</span>
-          </a>
-        </li>
-        <li>
-          <a href="detail.html#erhai">
-            <div class="pic-box">
-              <img src="images/caoyuan.jpg" alt="呼伦贝尔 · 盛夏绿原" width="196" height="132">
-              <div class="pic-mask">塞外牧场风光</div>
-            </div>
-            <span class="pic-title">呼伦贝尔 · 盛夏绿原</span>
-          </a>
-        </li>
-        <li>
-          <a href="detail.html#erhai">
-            <div class="pic-box">
-              <img src="images/shamo.jpg" alt="敦煌沙漠 · 鸣沙夕照" width="196" height="132">
-              <div class="pic-mask">大漠日落剪影</div>
-            </div>
-            <span class="pic-title">敦煌沙漠 · 鸣沙夕照</span>
+            <span class="pic-name">北京长城 · 远山轮廓</span>
           </a>
         </li>
         <li>
           <a href="detail.html#xihu">
-            <div class="pic-box">
-              <img src="images/guzhen.jpg" alt="浙江乌镇 · 江南水乡" width="196" height="132">
-              <div class="pic-mask">石板路与古桥</div>
+            <div class="pic-wrap">
+              <img src="images/huangshan.jpg" alt="安徽黄山 · 云海松林">
+              <span class="cap">清晨山顶日出照</span>
             </div>
-            <span class="pic-title">浙江乌镇 · 江南水乡</span>
+            <span class="pic-name">安徽黄山 · 云海松林</span>
           </a>
         </li>
         <li>
           <a href="detail.html#erhai">
-            <div class="pic-box">
-              <img src="images/haian.jpg" alt="海南亚龙湾 · 碧海蓝天" width="196" height="132">
-              <div class="pic-mask">热带海滨假期</div>
+            <div class="pic-wrap">
+              <img src="images/erhai.jpg" alt="云南洱海 · 生态廊道">
+              <span class="cap">点击看洱海日记</span>
             </div>
-            <span class="pic-title">海南亚龙湾 · 碧海蓝天</span>
+            <span class="pic-name">云南洱海 · 生态廊道</span>
+          </a>
+        </li>
+        <li>
+          <a href="detail.html#erhai">
+            <div class="pic-wrap">
+              <img src="images/caoyuan.jpg" alt="呼伦贝尔 · 夏天草原">
+              <span class="cap">晴天牧场实拍</span>
+            </div>
+            <span class="pic-name">呼伦贝尔 · 夏天草原</span>
+          </a>
+        </li>
+        <li>
+          <a href="detail.html#erhai">
+            <div class="pic-wrap">
+              <img src="images/shamo.jpg" alt="敦煌鸣沙山 · 日落">
+              <span class="cap">沙漠晚霞远景</span>
+            </div>
+            <span class="pic-name">敦煌鸣沙山 · 日落</span>
+          </a>
+        </li>
+        <li>
+          <a href="detail.html#xihu">
+            <div class="pic-wrap">
+              <img src="images/guzhen.jpg" alt="浙江乌镇 · 江南古桥">
+              <span class="cap">石板路傍晚实景</span>
+            </div>
+            <span class="pic-name">浙江乌镇 · 江南古桥</span>
+          </a>
+        </li>
+        <li>
+          <a href="detail.html#erhai">
+            <div class="pic-wrap">
+              <img src="images/haian.jpg" alt="海南亚龙湾 · 海岸">
+              <span class="cap">碧海晴空照片</span>
+            </div>
+            <span class="pic-name">海南亚龙湾 · 海岸</span>
           </a>
         </li>
       </ul>
     </section>
 
     <section id="av">
-      <h2 class="sec-title">二、《走过山海》风景短片与随行配乐</h2>
-      <p class="lead-text">把西湖、长城、黄山与洱海片段剪成了一段 8 秒精华展示短片（点下方播放键即可带声音观看），下面还附带整理游记时常听的一段轻音乐小曲。</p>
+      <h2 class="page-title">二、《走过山海》短片与背景音乐</h2>
+      <p class="intro-p">把几段拍到的山水素材剪了一个 8 秒小视频放下面（带控制条和封面海报），下面还有一首平时整理游记爱放的纯音乐。</p>
       <div class="media-box">
-        <video controls poster="images/poster.jpg" width="600" height="338">
+        <video controls poster="images/poster.jpg">
           <source src="media/trip.mp4" type="video/mp4">
-          您的浏览器暂不支持 HTML5 视频播放，请升级后查看。
+          您的浏览器暂不支持 HTML5 视频播放。
         </video>
-        <p class="media-note">《走过山海》风景混剪短视频 · 时长 8 秒（含背景声轨）</p>
+        <p class="media-note">《走过山海》风景短片 · 时长 8 秒（带声轨与 poster 封面）</p>
       </div>
       <div class="media-box">
         <audio controls>
           <source src="media/breeze.mp3" type="audio/mpeg">
           您的浏览器暂不支持 HTML5 音频播放。
         </audio>
-        <p class="media-note">旅程背景纯音乐《山海晚风》 · 点击播放按钮可调节进度与音量</p>
+        <p class="media-note">纯音乐《山海晚风》 · 可拖动进度条与调节音量</p>
       </div>
     </section>
 
-    <div class="page-turn">
-      <a href="routes.html" class="turn-prev">&larr; 上一页：出行路线</a>
-      <a href="detail.html" class="turn-next">阅读深度游记详情 &rarr;</a>
+    <div class="pager">
+      <span class="prev"><a href="routes.html">&larr; 上一页：出行路线</a></span>
+      <span class="next"><a href="detail.html">阅读游记详情 &rarr;</a></span>
     </div>
   </main>
 
   <aside>
-    <div class="side-card">
-      <h3>站长档案</h3>
+    <div class="box">
+      <h2>关于站长</h2>
       <p><strong>姓名：</strong>张世安</p>
       <p><strong>学号：</strong>2026325011362</p>
       <p><strong>班级：</strong>软件工程 2 班（2050113）</p>
-      <p><strong>建站主题：</strong>大学出行路线记录与风物摄影分享</p>
+      <p><strong>内容：</strong>假期短途路线与风景照片整理</p>
     </div>
 
-    <div class="side-card">
-      <h3>站内快捷入口</h3>
+    <div class="box">
+      <h2>站内直达</h2>
       <ul class="side-list">
-        <li><a href="detail.html#xihu">西湖初雪漫步手记</a></li>
-        <li><a href="detail.html#erhai">大理洱海骑行日记</a></li>
-        <li><a href="routes.html#jiangnan">华东 4 天课程假期路线</a></li>
-        <li><a href="gallery.html#av">观看风景短视频与配乐</a></li>
+        <li><a href="detail.html#xihu">杭州西湖漫步笔记</a></li>
+        <li><a href="detail.html#erhai">大理洱海骑行记录</a></li>
+        <li><a href="routes.html#jiangnan">华东与西北三天行程表</a></li>
+        <li><a href="gallery.html#av">看短片与听背景音乐</a></li>
       </ul>
     </div>
 
-    <div class="side-card">
-      <h3>友情链接</h3>
+    <div class="box">
+      <h2>常用链接</h2>
       <ul class="side-list">
-        <li><a href="https://www.huel.edu.cn" target="_blank">河南财经政法大学</a></li>
-        <li><a href="https://lib.huel.edu.cn" target="_blank">学校图书馆</a></li>
+        <li><a href="https://www.huel.edu.cn" target="_blank" rel="noopener noreferrer">河南财经政法大学</a></li>
+        <li><a href="https://lib.huel.edu.cn" target="_blank" rel="noopener noreferrer">学校图书馆</a></li>
       </ul>
     </div>
   </aside>
 </div>
 
-<footer class="site-footer">
-  <p>© 2026 山海行迹志 | 河南财经政法大学 计算机与信息工程学院 软件工程2班 · 张世安</p>
-  <p>山海行迹志 · 大学时光里的每一次出发与记录 | 邮编：450046</p>
+<footer>
+  <p>
+    <a href="#top">↑ 返回顶部</a> |
+    <a href="index.html">站点首页</a> |
+    <a href="routes.html">出行路线</a> |
+    <a href="gallery.html">风物影音</a> |
+    <a href="signup.html">结伴报名</a>
+  </p>
+  <p>© 2026 山海行迹志 | 河南财经政法大学 软件工程2班 张世安（课程学习作业）</p>
 </footer>
 
 </body>

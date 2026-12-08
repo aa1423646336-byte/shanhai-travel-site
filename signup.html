@@ -7,151 +7,163 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <h1 class="site-title">山海行迹志 · 校园风景笔记</h1>
-    <p class="site-sub">Web编程基础期末作品 | 张世安（2026325011362 · 2050113班）</p>
+<header id="top">
+  <div class="top-wrap">
+    <h1>山海行迹志 · 个人出游记录站</h1>
+    <p class="sub-info">Web编程基础期末作品 | 2026325011362 张世安（软件工程2班）</p>
   </div>
 </header>
 
-<nav class="main-nav">
+<nav>
   <ul class="nav">
       <li><a href="index.html">站点首页</a></li>
-      <li><a href="routes.html">出行路线</a>
-          <ul class="sub-nav">
-            <li><a href="routes.html#jiangnan">江南人文线</a></li>
-            <li><a href="routes.html#xibei">西北风光线</a></li>
-          </ul></li>
-      <li><a href="gallery.html">风物影音</a>
-          <ul class="sub-nav">
-            <li><a href="gallery.html#photos">实景摄影集</a></li>
-            <li><a href="gallery.html#av">风景短片与配乐</a></li>
-            <li><a href="detail.html#xihu">西湖图文笔记</a></li>
-            <li><a href="detail.html#erhai">洱海环湖笔记</a></li>
-          </ul></li>
+      <li><a href="routes.html">出行路线 ▾</a>
+        <ul>
+          <li><a href="routes.html#jiangnan">江南人文线</a></li>
+          <li><a href="routes.html#xibei">西北风光线</a></li>
+        </ul></li>
+      <li><a href="gallery.html">风物影音 ▾</a>
+        <ul>
+          <li><a href="gallery.html#photos">实景摄影集</a></li>
+          <li><a href="gallery.html#av">风景短片与配乐</a></li>
+          <li><a href="detail.html#xihu">西湖漫步笔记</a></li>
+          <li><a href="detail.html#erhai">洱海环湖笔记</a></li>
+        </ul></li>
       <li class="current"><a href="signup.html">结伴报名</a></li>
   </ul>
 </nav>
 
 <div class="container">
   <main>
-    <div class="breadcrumb">当前位置：<a href="index.html">首页</a> &gt; <span>结伴出行报名表</span></div>
+    <div class="crumb"><a href="index.html">首页</a> &gt; <span>结伴出行报名表</span></div>
 
     <section>
-      <h2 class="sec-title">寒假 / 春假同行组队意向登记</h2>
-      <p class="lead-text">计划寒假或春假一起出门拍照、徒步或拼车的同学，可以在下面填一下基本身份与出行意向（姓名、13位学号、常用邮箱与同行人数均设为必填项），方便组队联系。</p>
+      <h2 class="page-title">寒假 / 春假结伴出行报名</h2>
+      <p class="intro-p">想趁假期一起出门逛景点、拍照或者拼车分摊花销的同学，可以在下面留一下基本信息。姓名、13 位学号、邮箱、同行人数和出发日期都设了必填和格式检验。</p>
 
-      <form action="#" method="get">
+      <form action="#" method="post">
         <fieldset>
-          <legend>一、同学基本身份</legend>
+          <legend>一、个人基本信息</legend>
 
           <div class="order">
-            <label for="stu-name" class="field-lbl">姓名：</label>
+            <label for="stu-name">姓名：</label>
             <input type="text" id="stu-name" name="name" placeholder="请输入真实姓名（如：张世安）" required>
           </div>
 
           <div class="order">
-            <label for="stu-id" class="field-lbl">学号：</label>
+            <label for="stu-id">学号：</label>
             <input type="text" id="stu-id" name="sid" pattern="[0-9]{13}" maxlength="13"
+                   title="请输入 13 位数字学号（如 2026325011362）"
                    placeholder="13位数字学号（如：2026325011362）" required>
           </div>
 
           <div class="order">
-            <label for="stu-mail" class="field-lbl">联系邮箱：</label>
+            <label for="stu-mail">联系邮箱：</label>
             <input type="email" id="stu-mail" name="email" placeholder="example@huel.edu.cn" required>
           </div>
 
           <div class="order">
-            <label for="trip-num" class="field-lbl">同行人数：</label>
+            <label for="trip-num">同行人数：</label>
             <input type="number" id="trip-num" name="count" min="1" max="15" value="2" required>
           </div>
 
           <div class="order">
-            <label for="trip-date" class="field-lbl">意向日期：</label>
+            <label for="trip-date">意向日期：</label>
             <input type="date" id="trip-date" name="go_date" required>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>二、路线偏好与个人情况</legend>
+          <legend>二、路线选择与偏好</legend>
 
           <div class="order">
-            <label class="field-lbl">性别：</label>
-            <div class="choice-group">
+            <span class="order-label">性别：</span>
+            <div class="choices">
               <label><input type="radio" name="gender" value="m" checked> 男</label>
               <label><input type="radio" name="gender" value="f"> 女</label>
             </div>
           </div>
 
           <div class="order">
-            <label class="field-lbl">兴趣方向：</label>
-            <div class="choice-group">
+            <span class="order-label">兴趣方向：</span>
+            <div class="choices">
               <label><input type="checkbox" name="hobby" value="photo" checked> 风光摄影</label>
-              <label><input type="checkbox" name="hobby" value="food"> 地方美食</label>
-              <label><input type="checkbox" name="hobby" value="hike"> 轻装徒步</label>
+              <label><input type="checkbox" name="hobby" value="food"> 当地小吃</label>
+              <label><input type="checkbox" name="hobby" value="hike"> 徒步闲逛</label>
             </div>
           </div>
 
           <div class="order">
-            <label for="route-sel" class="field-lbl">心仪线路：</label>
+            <label for="route-sel">想去的线路：</label>
             <select id="route-sel" name="route">
-              <option value="jiangnan">江南人文线（西湖 + 乌镇）</option>
-              <option value="xibei">西北风光线（敦煌沙漠 + 草原）</option>
-              <option value="yunnan">西南慢行线（大理洱海环湖）</option>
+              <optgroup label="人文与湖山短线">
+                <option value="jiangnan" selected>江南人文线（西湖 + 乌镇）</option>
+                <option value="huangshan">安徽黄山三日线</option>
+              </optgroup>
+              <optgroup label="西部与海滨风光">
+                <option value="xibei">西北风光线（敦煌 + 鸣沙山）</option>
+                <option value="yunnan">西南慢骑线（大理洱海环湖）</option>
+              </optgroup>
             </select>
           </div>
 
           <div class="order">
-            <label for="stu-note" class="field-lbl">补充留言：</label>
-            <textarea id="stu-note" name="note" rows="4" placeholder="可填写出发时间建议、是否自带相机或拼车需求"></textarea>
+            <label for="stu-note">补充留言：</label>
+            <textarea id="stu-note" name="note" rows="4" placeholder="可以写下方便的出发时间、带了什么相机或拼车想法"></textarea>
           </div>
         </fieldset>
 
         <div class="form-actions">
-          <button type="submit" class="btn-submit">提交结伴信息</button>
+          <button type="submit" class="btn-submit">提交报名</button>
           <button type="reset" class="btn-reset">重置重填</button>
         </div>
       </form>
     </section>
 
-    <div class="page-turn">
-      <a href="gallery.html" class="turn-prev">&larr; 上一页：风物影音</a>
-      <a href="index.html" class="turn-next">回到站点首页 &rarr;</a>
+    <div class="pager">
+      <span class="prev"><a href="gallery.html">&larr; 上一页：风物影音</a></span>
+      <span class="next"><a href="index.html">回到站点首页 &rarr;</a></span>
     </div>
   </main>
 
   <aside>
-    <div class="side-card">
-      <h3>站长档案</h3>
+    <div class="box">
+      <h2>关于站长</h2>
       <p><strong>姓名：</strong>张世安</p>
       <p><strong>学号：</strong>2026325011362</p>
       <p><strong>班级：</strong>软件工程 2 班（2050113）</p>
-      <p><strong>建站主题：</strong>大学出行路线记录与风物摄影分享</p>
+      <p><strong>内容：</strong>假期短途路线与风景照片整理</p>
     </div>
 
-    <div class="side-card">
-      <h3>站内快捷入口</h3>
+    <div class="box">
+      <h2>站内直达</h2>
       <ul class="side-list">
-        <li><a href="detail.html#xihu">西湖初雪漫步手记</a></li>
-        <li><a href="detail.html#erhai">大理洱海骑行日记</a></li>
-        <li><a href="routes.html#jiangnan">华东 4 天课程假期路线</a></li>
-        <li><a href="gallery.html#av">观看风景短视频与配乐</a></li>
+        <li><a href="detail.html#xihu">杭州西湖漫步笔记</a></li>
+        <li><a href="detail.html#erhai">大理洱海骑行记录</a></li>
+        <li><a href="routes.html#jiangnan">华东与西北三天行程表</a></li>
+        <li><a href="gallery.html#av">看短片与听背景音乐</a></li>
       </ul>
     </div>
 
-    <div class="side-card">
-      <h3>友情链接</h3>
+    <div class="box">
+      <h2>常用链接</h2>
       <ul class="side-list">
-        <li><a href="https://www.huel.edu.cn" target="_blank">河南财经政法大学</a></li>
-        <li><a href="https://lib.huel.edu.cn" target="_blank">学校图书馆</a></li>
+        <li><a href="https://www.huel.edu.cn" target="_blank" rel="noopener noreferrer">河南财经政法大学</a></li>
+        <li><a href="https://lib.huel.edu.cn" target="_blank" rel="noopener noreferrer">学校图书馆</a></li>
       </ul>
     </div>
   </aside>
 </div>
 
-<footer class="site-footer">
-  <p>© 2026 山海行迹志 | 河南财经政法大学 计算机与信息工程学院 软件工程2班 · 张世安</p>
-  <p>山海行迹志 · 大学时光里的每一次出发与记录 | 邮编：450046</p>
+<footer>
+  <p>
+    <a href="#top">↑ 返回顶部</a> |
+    <a href="index.html">站点首页</a> |
+    <a href="routes.html">出行路线</a> |
+    <a href="gallery.html">风物影音</a> |
+    <a href="signup.html">结伴报名</a>
+  </p>
+  <p>© 2026 山海行迹志 | 河南财经政法大学 软件工程2班 张世安（课程学习作业）</p>
 </footer>
 
 </body>
